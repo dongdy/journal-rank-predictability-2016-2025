@@ -4,8 +4,10 @@ This repository is the reproducibility package for:
 
 > Dian-Yong Dong. *How Predictable Are Journal-Metric Rank Changes? Early Citation Momentum, Long-Window Anchoring, and Out-of-Time Validation, 2016–2025.* Manuscript prepared for **Quantitative Science Studies**.
 
-Version: **1.0.0**  
-Random seed: **20260824**  
+Version: **1.0.0**
+
+Random seed: **20260824**
+
 Archived release: **Zenodo DOI will be inserted after reservation**
 
 ## What is included
