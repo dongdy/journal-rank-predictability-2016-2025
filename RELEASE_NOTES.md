@@ -2,6 +2,8 @@
 
 This is the submission release for *How Predictable Are Journal-Metric Rank Changes? Early Citation Momentum, Long-Window Anchoring, and Out-of-Time Validation, 2016–2025*.
 
+Archived on Zenodo: [10.5281/zenodo.22078030](https://doi.org/10.5281/zenodo.22078030)
+
 ## Included
 
 - complete portable Python analysis and SQL source specification;

@@ -18,5 +18,6 @@
   "license": "MIT",
   "upload_type": "software",
   "access_right": "open",
-  "version": "1.0.0"
+  "version": "1.0.0",
+  "doi": "10.5281/zenodo.22078030"
 }

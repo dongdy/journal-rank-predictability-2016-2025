@@ -8,7 +8,7 @@ Version: **1.0.0**
 
 Random seed: **20260824**
 
-Archived release: **Zenodo DOI will be inserted after reservation**
+Archived release: **[Zenodo 10.5281/zenodo.22078030](https://doi.org/10.5281/zenodo.22078030)**
 
 ## What is included
 
