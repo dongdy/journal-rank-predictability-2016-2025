@@ -1,0 +1,374 @@
+{
+  "analysis_version": "1.0.0",
+  "random_seed": 20260824,
+  "software": {
+    "python": "3.12.13",
+    "numpy": "2.5.1",
+    "pandas": "3.0.1",
+    "scipy": "1.18.0",
+    "scikit_learn": "1.7.2",
+    "matplotlib": "3.10.7"
+  },
+  "source": {
+    "input_type": "mysql",
+    "database": "sci",
+    "table": "jcr_sample_flat",
+    "raw_audit": {
+      "raw_rows": 318703,
+      "valid_year_rows": 318703,
+      "invalid_or_missing_year_rows": 0,
+      "exact_duplicate_rows": 1379,
+      "rows_without_valid_issn_or_eissn": 25,
+      "rows_with_empty_category": 11,
+      "minimum_updated_at": "2026-07-03 11:31:27",
+      "maximum_updated_at": "2026-07-12 09:20:00"
+    },
+    "journal_year_rows_after_collapse": 318004,
+    "journal_year_rows_2016_2025": 173770,
+    "local_2025_journal_rows": 21412,
+    "official_2026_jcr_journals": 22643,
+    "local_coverage_fraction_pct": 94.56344124011837
+  },
+  "field_ranking": {
+    "minimum_category_size": 40,
+    "full_counting": true,
+    "multi_category_aggregation": "median of category-specific exact percentile ranks",
+    "frozen_complete_support_journals_n": 9460,
+    "median_reconstructed_vs_supplied_percentile_spearman": 0.9927434532436277
+  },
+  "sample": {
+    "complete_prediction_pairs_n": 103670,
+    "unique_journals_n": 20427,
+    "overall_large_move_ge_10pp_pct": 25.89659496479213,
+    "overall_very_large_move_ge_20pp_pct": 8.082376772451047,
+    "overall_quartile_transition_pct": 26.409761743995368
+  },
+  "locked_test": {
+    "train_pairs_n": 52770,
+    "test_pairs_n": 50900,
+    "train_unique_journals_n": 11357,
+    "test_unique_journals_n": 20388,
+    "train_predictor_years": [
+      2017,
+      2018,
+      2019,
+      2020,
+      2021
+    ],
+    "test_predictor_years": [
+      2022,
+      2023,
+      2024
+    ],
+    "standardized_ar_coefficients": {
+      "intercept": 50.1236177724942,
+      "p_jif": 26.677289111485152,
+      "lag_rank_change": -1.8890628322412362,
+      "log_citable_items": 0.09109174069842751,
+      "log_citable_growth": -1.145794464408421
+    },
+    "standardized_horizon_coefficients": {
+      "intercept": 50.12361777249419,
+      "p_jif": 27.971876653102743,
+      "lag_rank_change": -0.3872707294519835,
+      "log_citable_items": -0.024138873972894714,
+      "log_citable_growth": -1.2311663177723382,
+      "immediacy_momentum": 3.495482361155968,
+      "long_window_anchor": 2.157899151082814,
+      "self_citation_gap": -0.31183173811235676
+    },
+    "upward_logistic_coefficients": {
+      "p_jif": -0.20959885365921765,
+      "lag_rank_change": -0.0306834404320988,
+      "log_citable_items": -0.28979912359387566,
+      "log_citable_growth": -0.1439023768646223,
+      "immediacy_momentum": 0.5343782419487575,
+      "long_window_anchor": 0.27794417079683986,
+      "self_citation_gap": -0.037090664962157696,
+      "intercept": -1.819774850836313
+    },
+    "downward_logistic_coefficients": {
+      "p_jif": 0.06398522445411517,
+      "lag_rank_change": 0.09236372769789583,
+      "log_citable_items": -0.3908369075382336,
+      "log_citable_growth": 0.31974496834303984,
+      "immediacy_momentum": -0.656613113314628,
+      "long_window_anchor": -0.4820581104222181,
+      "self_citation_gap": 0.10250108802475841,
+      "intercept": -2.4840484289541642
+    },
+    "quartile_transition_logistic_coefficients": {
+      "p_jif": -0.11108077283649927,
+      "lag_rank_change": 0.013277037642359596,
+      "log_citable_items": -0.3893975072032189,
+      "log_citable_growth": 0.09733567870824254,
+      "immediacy_momentum": 0.060566259684168795,
+      "long_window_anchor": -0.018411359498589054,
+      "self_citation_gap": 0.01614390602027768,
+      "distance_to_quartile_boundary": -1.0395031335597473,
+      "intercept": -1.2165742249755667
+    }
+  },
+  "locked_regression_performance": [
+    {
+      "model": "Persistence",
+      "n": 50900,
+      "mae": 7.254025586740336,
+      "rmse": 11.170833108848752,
+      "spearman": 0.9218540252478179,
+      "median_absolute_error": 4.433091585960762,
+      "within_5pp_pct": 53.6679764243615
+    },
+    {
+      "model": "Autoregressive",
+      "n": 50900,
+      "mae": 7.47560281698165,
+      "rmse": 10.737003657474295,
+      "spearman": 0.9261307438140702,
+      "median_absolute_error": 5.1908340025976685,
+      "within_5pp_pct": 48.50294695481336
+    },
+    {
+      "model": "Horizon-augmented",
+      "n": 50900,
+      "mae": 6.938480608963007,
+      "rmse": 9.980434773332009,
+      "spearman": 0.9367310760063562,
+      "median_absolute_error": 4.827352730892542,
+      "within_5pp_pct": 51.383104125736736
+    }
+  ],
+  "locked_event_performance": [
+    {
+      "target": "Upward move >=10 pp",
+      "model": "Immediacy momentum only",
+      "n": 50900,
+      "events_n": 6062,
+      "event_rate_pct": 11.909626719056975,
+      "roc_auc": 0.6836056833450452,
+      "pr_auc": 0.26412116354037096,
+      "brier": NaN
+    },
+    {
+      "target": "Upward move >=10 pp",
+      "model": "Horizon-augmented",
+      "n": 50900,
+      "events_n": 6062,
+      "event_rate_pct": 11.909626719056975,
+      "roc_auc": 0.7529131303279438,
+      "pr_auc": 0.3110915321316428,
+      "brier": 0.09846173135462004
+    },
+    {
+      "target": "Downward move <=-10 pp",
+      "model": "Immediacy momentum only",
+      "n": 50900,
+      "events_n": 6207,
+      "event_rate_pct": 12.194499017681729,
+      "roc_auc": 0.7171711608340265,
+      "pr_auc": 0.3025458595047835,
+      "brier": NaN
+    },
+    {
+      "target": "Downward move <=-10 pp",
+      "model": "Horizon-augmented",
+      "n": 50900,
+      "events_n": 6207,
+      "event_rate_pct": 12.194499017681729,
+      "roc_auc": 0.7920054281063409,
+      "pr_auc": 0.3918689209239393,
+      "brier": 0.09012206839763096
+    },
+    {
+      "target": "Any quartile transition",
+      "model": "Horizon-augmented",
+      "n": 50900,
+      "events_n": 12869,
+      "event_rate_pct": 25.282907662082515,
+      "roc_auc": 0.7468448780447458,
+      "pr_auc": 0.4433852107474161,
+      "brier": 0.16601663112975906
+    }
+  ],
+  "bootstrap_intervals": [
+    {
+      "estimand": "RMSE improvement vs persistence (%)",
+      "bootstrap_mean": 10.657045493842322,
+      "ci_2_5": 10.240925532368625,
+      "ci_97_5": 11.1120714661086,
+      "bootstrap_replicates": 300
+    },
+    {
+      "estimand": "MAE improvement vs persistence (%)",
+      "bootstrap_mean": 4.3396892623288466,
+      "ci_2_5": 3.7940538004879736,
+      "ci_97_5": 4.901153926898777,
+      "bootstrap_replicates": 300
+    },
+    {
+      "estimand": "Upward-move AUC gain vs momentum",
+      "bootstrap_mean": 0.06928502505048106,
+      "ci_2_5": 0.06258502908327128,
+      "ci_97_5": 0.0762676218793683,
+      "bootstrap_replicates": 300
+    },
+    {
+      "estimand": "Downward-move AUC gain vs momentum",
+      "bootstrap_mean": 0.07500092923527422,
+      "ci_2_5": 0.06911547388720245,
+      "ci_97_5": 0.0815650910061922,
+      "bootstrap_replicates": 300
+    }
+  ],
+  "frame_decomposition": [
+    {
+      "outcome_year": 2017,
+      "journal_pairs_n": 9460,
+      "median_frame_effect_pp": -0.0345149143917336,
+      "median_absolute_frame_effect_pp": 0.5481385784272454,
+      "p90_absolute_frame_effect_pp": 1.9619323010779415,
+      "absolute_frame_effect_ge_5pp_pct": 1.627906976744186,
+      "absolute_frame_effect_ge_10pp_pct": 0.41226215644820297,
+      "spearman_live_vs_frozen_change": 0.9841037563060601
+    },
+    {
+      "outcome_year": 2018,
+      "journal_pairs_n": 9460,
+      "median_frame_effect_pp": -0.13856066771104736,
+      "median_absolute_frame_effect_pp": 0.6493446953142312,
+      "p90_absolute_frame_effect_pp": 2.250023128279014,
+      "absolute_frame_effect_ge_5pp_pct": 1.6173361522198733,
+      "absolute_frame_effect_ge_10pp_pct": 0.3594080338266385,
+      "spearman_live_vs_frozen_change": 0.9795444777476788
+    },
+    {
+      "outcome_year": 2019,
+      "journal_pairs_n": 9460,
+      "median_frame_effect_pp": -0.2803832161885573,
+      "median_absolute_frame_effect_pp": 0.7377622377622366,
+      "p90_absolute_frame_effect_pp": 2.4991134196163567,
+      "absolute_frame_effect_ge_5pp_pct": 1.6490486257928119,
+      "absolute_frame_effect_ge_10pp_pct": 0.2219873150105708,
+      "spearman_live_vs_frozen_change": 0.9802235698108147
+    },
+    {
+      "outcome_year": 2020,
+      "journal_pairs_n": 9460,
+      "median_frame_effect_pp": -0.2142032210895124,
+      "median_absolute_frame_effect_pp": 0.7185670592050979,
+      "p90_absolute_frame_effect_pp": 2.4039402495349362,
+      "absolute_frame_effect_ge_5pp_pct": 1.733615221987315,
+      "absolute_frame_effect_ge_10pp_pct": 0.24312896405919662,
+      "spearman_live_vs_frozen_change": 0.9815070060994585
+    },
+    {
+      "outcome_year": 2021,
+      "journal_pairs_n": 9460,
+      "median_frame_effect_pp": -0.33225960319980885,
+      "median_absolute_frame_effect_pp": 0.8184417085668976,
+      "p90_absolute_frame_effect_pp": 2.5683353123999706,
+      "absolute_frame_effect_ge_5pp_pct": 2.1141649048625792,
+      "absolute_frame_effect_ge_10pp_pct": 0.36997885835095135,
+      "spearman_live_vs_frozen_change": 0.981138369097371
+    },
+    {
+      "outcome_year": 2022,
+      "journal_pairs_n": 9460,
+      "median_frame_effect_pp": 5.387668466408071,
+      "median_absolute_frame_effect_pp": 5.424230251661761,
+      "p90_absolute_frame_effect_pp": 17.119380994671744,
+      "absolute_frame_effect_ge_5pp_pct": 52.832980972515855,
+      "absolute_frame_effect_ge_10pp_pct": 26.501057082452434,
+      "spearman_live_vs_frozen_change": 0.7351912080446207
+    },
+    {
+      "outcome_year": 2023,
+      "journal_pairs_n": 9460,
+      "median_frame_effect_pp": -0.20027789632390736,
+      "median_absolute_frame_effect_pp": 1.2264423552390848,
+      "p90_absolute_frame_effect_pp": 4.178604525415077,
+      "absolute_frame_effect_ge_5pp_pct": 6.923890063424948,
+      "absolute_frame_effect_ge_10pp_pct": 1.4799154334038054,
+      "spearman_live_vs_frozen_change": 0.9587345208201078
+    },
+    {
+      "outcome_year": 2024,
+      "journal_pairs_n": 9460,
+      "median_frame_effect_pp": -0.3226044578026759,
+      "median_absolute_frame_effect_pp": 1.2036193473146835,
+      "p90_absolute_frame_effect_pp": 4.1329378257182,
+      "absolute_frame_effect_ge_5pp_pct": 6.60676532769556,
+      "absolute_frame_effect_ge_10pp_pct": 1.2579281183932347,
+      "spearman_live_vs_frozen_change": 0.9613634440462653
+    },
+    {
+      "outcome_year": 2025,
+      "journal_pairs_n": 9460,
+      "median_frame_effect_pp": -0.39440165932179383,
+      "median_absolute_frame_effect_pp": 1.1588612871591248,
+      "p90_absolute_frame_effect_pp": 4.086654409232694,
+      "absolute_frame_effect_ge_5pp_pct": 6.691331923890063,
+      "absolute_frame_effect_ge_10pp_pct": 0.9513742071881607,
+      "spearman_live_vs_frozen_change": 0.9677600438058412
+    }
+  ],
+  "validation": {
+    "overall_assessment": "Ready to share",
+    "checks": [
+      {
+        "check": "Source year range valid",
+        "passed": true,
+        "evidence": "Invalid/missing year rows: 0",
+        "severity_if_failed": "High"
+      },
+      {
+        "check": "2025 local coverage plausible",
+        "passed": true,
+        "evidence": "2025 local journal rows: 21,412; official JCR 2026 total: 22,643",
+        "severity_if_failed": "High"
+      },
+      {
+        "check": "Reconstructed percentiles bounded",
+        "passed": true,
+        "evidence": "Observed range: 0.1142 to 99.9329",
+        "severity_if_failed": "High"
+      },
+      {
+        "check": "No outcome leakage in predictors",
+        "passed": true,
+        "evidence": "All model features are current-year or prior-year quantities.",
+        "severity_if_failed": "High"
+      },
+      {
+        "check": "Locked test separated temporally",
+        "passed": true,
+        "evidence": "Training ends 2021; test begins 2022.",
+        "severity_if_failed": "High"
+      },
+      {
+        "check": "Model samples nonempty",
+        "passed": true,
+        "evidence": "Complete model journal-year pairs: 103,670",
+        "severity_if_failed": "High"
+      },
+      {
+        "check": "Persistence metrics internally consistent",
+        "passed": true,
+        "evidence": "RMSE was at least MAE for every locked-test model.",
+        "severity_if_failed": "High"
+      },
+      {
+        "check": "Reconstructed rank agrees with supplied percentile",
+        "passed": true,
+        "evidence": "Median annual Spearman: 0.993",
+        "severity_if_failed": "High"
+      }
+    ],
+    "known_caveats": [
+      "The database is a high-coverage local snapshot rather than an official bulk JCR export.",
+      "Historical category assignments may reflect current-snapshot backfilling; category drift is not interpreted causally.",
+      "Analytical full-count percentiles are reconstructed and are not official JCR ranks.",
+      "Prediction estimates are descriptive and do not imply that citation horizons cause subsequent rank changes."
+    ]
+  }
+}

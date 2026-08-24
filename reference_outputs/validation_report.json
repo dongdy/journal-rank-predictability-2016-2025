@@ -1,0 +1,59 @@
+{
+  "overall_assessment": "Ready to share",
+  "checks": [
+    {
+      "check": "Source year range valid",
+      "passed": true,
+      "evidence": "Invalid/missing year rows: 0",
+      "severity_if_failed": "High"
+    },
+    {
+      "check": "2025 local coverage plausible",
+      "passed": true,
+      "evidence": "2025 local journal rows: 21,412; official JCR 2026 total: 22,643",
+      "severity_if_failed": "High"
+    },
+    {
+      "check": "Reconstructed percentiles bounded",
+      "passed": true,
+      "evidence": "Observed range: 0.1142 to 99.9329",
+      "severity_if_failed": "High"
+    },
+    {
+      "check": "No outcome leakage in predictors",
+      "passed": true,
+      "evidence": "All model features are current-year or prior-year quantities.",
+      "severity_if_failed": "High"
+    },
+    {
+      "check": "Locked test separated temporally",
+      "passed": true,
+      "evidence": "Training ends 2021; test begins 2022.",
+      "severity_if_failed": "High"
+    },
+    {
+      "check": "Model samples nonempty",
+      "passed": true,
+      "evidence": "Complete model journal-year pairs: 103,670",
+      "severity_if_failed": "High"
+    },
+    {
+      "check": "Persistence metrics internally consistent",
+      "passed": true,
+      "evidence": "RMSE was at least MAE for every locked-test model.",
+      "severity_if_failed": "High"
+    },
+    {
+      "check": "Reconstructed rank agrees with supplied percentile",
+      "passed": true,
+      "evidence": "Median annual Spearman: 0.993",
+      "severity_if_failed": "High"
+    }
+  ],
+  "known_caveats": [
+    "The database is a high-coverage local snapshot rather than an official bulk JCR export.",
+    "Historical category assignments may reflect current-snapshot backfilling; category drift is not interpreted causally.",
+    "Analytical full-count percentiles are reconstructed and are not official JCR ranks.",
+    "Prediction estimates are descriptive and do not imply that citation horizons cause subsequent rank changes."
+  ]
+}

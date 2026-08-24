@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this reproducibility package, please cite the archived release."
+title: "How Predictable Are Journal-Metric Rank Changes? Reproducibility Package"
+type: software
+version: 1.0.0
+date-released: 2026-08-24
+authors:
+  - family-names: Dong
+    given-names: Dian-Yong
+    orcid: "https://orcid.org/0009-0008-9695-4736"
+    affiliation: Nantong University
+repository-code: "https://github.com/dongdy/journal-rank-predictability-2016-2025"
+license: MIT
+keywords:
+  - journal impact factor
+  - rank forecasting
+  - out-of-time validation
+  - bibliometrics
+  - coverage expansion

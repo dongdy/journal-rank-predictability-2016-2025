@@ -1,0 +1,22 @@
+{
+  "title": "How Predictable Are Journal-Metric Rank Changes? Reproducibility Package",
+  "description": "Analysis code, SQL source specification, executable notebook, aggregate tables, figures, pseudonymized locked-test predictions, validation checks, and software environment for the manuscript How Predictable Are Journal-Metric Rank Changes? Early Citation Momentum, Long-Window Anchoring, and Out-of-Time Validation, 2016–2025. Proprietary Journal Citation Reports source records are excluded.",
+  "creators": [
+    {
+      "name": "Dong, Dian-Yong",
+      "affiliation": "Nantong University",
+      "orcid": "0009-0008-9695-4736"
+    }
+  ],
+  "keywords": [
+    "journal impact factor",
+    "rank forecasting",
+    "out-of-time validation",
+    "bibliometrics",
+    "coverage expansion"
+  ],
+  "license": "MIT",
+  "upload_type": "software",
+  "access_right": "open",
+  "version": "1.0.0"
+}
